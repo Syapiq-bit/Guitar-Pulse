@@ -1,0 +1,135 @@
+/* Universal Command */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+*{
+    font-family: "poppins", sans-serif;
+}
+html{
+  scroll-behavior: smooth;
+}
+/* Navbar Section */
+
+.login-button{
+    background: #FF9D00;
+    text-decoration:none;
+    color: #fff;
+    font-size: 14px;
+    padding: 8px 20px;
+    border-radius: 50px ;
+    transition: 0.3s background-color;
+}
+.login-button:hover{
+    background-color:#FFCF71;
+}
+
+.navbar-toggler {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.navbar-toggler:focus,
+.navbar-toggler:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='white' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+
+.navbar{
+    
+    position: fixed;
+}
+
+.nav-link{
+    color: #666777;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active{
+    color: #000;
+
+}
+
+.nav-link::before{
+    content: "" ;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color:#FF9D00 ;
+    visibility: hidden;
+    transition: 0.3s ease-in-out;
+}
+
+.nav-link:hover::before, .nav-link.active::before{
+    width: 100%;
+    visibility: visible;
+}
+/* Navbar */
+/* Hero Section */
+ .hero-section {
+    background: url(/Portofolio/content/bg-guitar.jpg) no-repeat center center;
+    background-size: cover;
+    height: 140vh;
+    position: relative;
+  }
+
+  
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.6), rgba(0,0,0,0.1));
+}
+
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin-left: 5%;
+  }
+
+  h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3rem;
+    color: #f6e7d8; 
+    letter-spacing: 1px;
+  }
+
+  p {
+    color: #e0c9a6;
+    font-size: 1.2rem;
+  }
+
+  .btn-warning {
+  background-color: #e6a451;
+  border: none;
+  color: #2b1a10;
+  font-weight: 600;
+  padding: 10px 30px;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.btn-warning:hover {
+  background-color: #d48832;
+  color: #fff;
+  transform: translateY(-2px);
+}
+/* Section */
+section {
+    padding: 100px 10%;
+}
+
+#tentang,#review,#gitaris,#berita-musik {
+    background-color: #2b1e14;
+}

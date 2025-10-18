@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guitar Pulse</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold: #f1b90b;
+      --light-bg: #f4f2ed;
+      --dark-bg: #202020;
+      --cyan: #00d1d1;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--light-bg);
+      scroll-behavior: smooth;
+      color: #2c2c2c;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Montserrat', sans-serif;
+    }
+/* === NAVBAR === */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: rgba(0, 0, 0, 0.4);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  width: 40px;
+}
+
+.logo h1 {
+  color: #fbbf24;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #fbbf24;
+}
+
+/* Login dan icon menu */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.login-btn {
+  background: none;
+  border: 2px solid #fbbf24;
+  border-radius: 25px;
+  padding: 6px 18px;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #fbbf24;
+  color: #000;
+}
+
+.menu-icon {
+  font-size: 28px;
+  color: #fbbf24;
+  cursor: pointer;
+  display: none;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 20px;
+    border-radius: 10px;
+    display: none;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+}
+
+    /* ================= HERO ================= */
+    .hero-section {
+  height: 100vh;
+  background: 
+    linear-gradient(rgba(20,20,20,0.7), rgba(20,20,20,0.7)), 
+    url('/Portofolio/content/bg-guitar.jpg') 
+    center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  color: white;
+  position: relative;
+}
+
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    /* ================= TENTANG ================= */
+    #tentang {
+      padding: 80px 0;
+      background-color: #fffdf8;
+      color: #333;
+    }
+
+    #tentang h2 {
+      color: var(--gold);
+    }
+
+    /* ================= GITARIS DUNIA ================= */
+    #gitaris {
+      background-color: var(--dark-bg);
+      color: #fff;
+      padding: 80px 0;
+    }
+
+    #gitarisCarousel .card img {
+      height: 400px;
+      object-fit: cover;
+      transition: transform 0.5s ease, filter 0.5s ease;
+    }
+
+    #gitarisCarousel .card:hover img {
+      transform: scale(1.05);
+      filter: brightness(0.85);
+    }
+
+    #gitarisCarousel .card {
+      transition: 0.4s;
+    }
+
+    #gitarisCarousel .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(255, 193, 7, 0.25);
+    }
+
+    /* ================= BERITA ================= */
+    #berita {
+      background-color: var(--light-bg);
+      padding: 80px 0;
+    }
+
+    #berita .card img {
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    #berita .card:hover img {
+      transform: scale(1.05);
+    }
+
+    /* ================= REVIEW ================= */
+    #review {
+      background-color: #1b1b1b;
+      color: #fff;
+      padding: 80px 0;
+    }
+
+    .review-img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+    }
+
+    .review-item {
+      display: none;
+      transition: all 0.5s ease;
+    }
+
+    .review-item.active {
+      display: block;
+    }
+
+    .review-dots .dot {
+      height: 12px;
+      width: 12px;
+      margin: 0 5px;
+      display: inline-block;
+      border-radius: 50%;
+      background-color: #777;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .review-dots .dot.active {
+      background-color: var(--gold);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background-color: #111;
+      color: #ccc;
+      padding: 50px 0 20px;
+    }
+
+    footer h5 {
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+
+    .social-links a {
+      color: #ccc;
+      font-size: 20px;
+      margin: 0 10px;
+      transition: color 0.3s;
+    }
+
+    .social-links a:hover {
+      color: var(--cyan);
+    }
+
+    footer .copyright {
+      font-size: 14px;
+      margin-top: 20px;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">
+    <img src="/Portofolio/content/guitar-logo.svg" alt="logo">
+    <h1>Guitar Pulse</h1>
+  </div>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#gitaris">Gitaris Dunia</a>
+    <a href="#berita">Berita</a>
+    <a href="#review">Review</a>
+  </div>
+
+  <div class="nav-actions">
+    <button class="login-btn">Login</button>
+    <div class="menu-icon" id="menuIcon">&#9776;</div>
+  </div>
+</nav>
+
+
+  <!-- HERO -->
+  <section id="hero" class="hero-section text-start px-5">
+    <div class="hero-content">
+      <h1 class="fw-bold mb-3">Feel The Warmth of Every String</h1>
+      <p class="lead">Temukan inspirasi, nada, dan cerita di setiap petikan gitar.</p>
+      <a href="#berita" class="btn btn-warning mt-3">Jelajahi Sekarang</a>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section id="tentang" class="text-center">
+    <div class="container">
+      <h2 class="fw-bold mb-4">Tentang</h2>
+      <p><strong>Guitar Pulse</strong> adalah ruang bagi para pecinta gitar — tempat di mana nada, cerita, dan inspirasi berpadu.
+        Kami percaya setiap petikan senar membawa kehangatan dan emosi yang tak tergantikan. Temukan berita musik, ulasan, dan tips bermain gitar dengan gaya khasmu.</p>
+    </div>
+  </section>
+
+  <!-- GITARIS DUNIA -->
+  <section id="gitaris">
+    <div class="container text-center">
+      <h2 class="fw-bold text-warning mb-5">Gitaris Dunia</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card bg-dark text-white border-0">
+            <img src="/Portofolio/content/jimmy.png" class="card-img-top" alt="Jimi Hendrix">
+            <div class="card-body">
+              <h5 class="fw-bold">Jimi Hendrix</h5>
+              <p>Ikon gitaris rock legendaris yang dikenal dengan teknik distorsi dan improvisasi memukau.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card bg-dark text-white border-0">
+            <img src="/Portofolio/content/eric.png" class="card-img-top" alt="Eric Clapton">
+            <div class="card-body">
+              <h5 class="fw-bold">Eric Clapton</h5>
+              <p>Dijuluki “Slowhand”, Clapton memadukan blues dan rock dalam permainan yang penuh emosi.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card bg-dark text-white border-0">
+            <img src="/Portofolio/content/king.png" class="card-img-top" alt="BB King">
+            <div class="card-body">
+              <h5 class="fw-bold">B.B. King</h5>
+              <p>Raja blues sejati yang dikenal lewat permainan ekspresif dan sentuhan lembut penuh makna.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BERITA -->
+  <section id="berita">
+    <div class="container">
+      <h2 class="fw-bold text-center text-warning mb-5">Berita Musik & Gitar</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm">
+            <img src="https://images.unsplash.com/photo-1485579149621-3123dd979885?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="News 1">
+            <div class="card-body">
+              <h5 class="fw-bold">Festival Musik Dunia 2025 Siap Digelar</h5>
+              <p>Festival terbesar tahun ini akan menghadirkan musisi dan gitaris dari seluruh dunia, dengan kolaborasi spektakuler lintas genre.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="News 2">
+            <div class="card-body">
+              <h5 class="fw-bold">Teknologi AI Kini Hadir di Dunia Musik</h5>
+              <p>Perangkat cerdas mulai membantu gitaris dalam membuat nada, efek, dan improvisasi yang lebih dinamis dan realistis.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm">
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="News 3">
+            <div class="card-body">
+              <h5 class="fw-bold">Tren Gitar Akustik Kembali Diminati</h5>
+              <p>Musik akustik kembali jadi sorotan dengan banyaknya musisi muda yang mengeksplorasi gaya klasik dengan sentuhan modern.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEW -->
+  <section id="review" class="text-center">
+    <div class="container">
+      <h2 class="fw-bold text-warning mb-5">Review Pengunjung</h2>
+      <div class="review-item active">
+        <img src="https://randomuser.me/api/portraits/men/31.jpg" class="review-img mb-3" alt="reviewer1">
+        <h5 class="fw-bold">Rizky Maulana</h5>
+        <p class="fst-italic">“Web Guitar Pulse ini luar biasa! Desainnya keren, informatif, dan membuatku makin semangat latihan gitar setiap hari.”</p>
+      </div>
+      <div class="review-item">
+        <img src="https://randomuser.me/api/portraits/women/42.jpg" class="review-img mb-3" alt="reviewer2">
+        <h5 class="fw-bold">Anisa Putri</h5>
+        <p class="fst-italic">“Suka banget sama bagian berita dan ulasannya, update dan inspiratif banget buat musisi muda.”</p>
+      </div>
+      <div class="review-item">
+        <img src="https://randomuser.me/api/portraits/men/52.jpg" class="review-img mb-3" alt="reviewer3">
+        <h5 class="fw-bold">Dimas Rahman</h5>
+        <p class="fst-italic">“Guitar Pulse bener-bener bikin aku ngerasa jadi bagian dari komunitas musik yang hangat dan seru.”</p>
+      </div>
+
+      <div class="review-dots mt-4">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-center">
+    <div class="container">
+      <h5 class="fw-bold">Ikuti Kami</h5>
+      <div class="social-links mb-3">
+        <a href="https://www.instagram.com/syapiqoioi?igsh=aXhjam5uZTBsa2pw"><i class="bi bi-instagram"></i></a>
+        <a href="https://wa.me/qr/E7…"><i class="bi bi-whatsapp"></i></a>
+        <a href="#"><i class="bi bi-envelope"></i></a>
+        <a href="#"><i class="bi bi-github"></i></a>
+        <a href="https://youtube.com/@cumicumijawa?si=R6Q_gaoOmAosMhKQ"><i class="bi bi-youtube"></i></a>
+      </div>
+      <p class="copyright mb-0">© 2025 Guitar Pulse. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar scroll effect
+    window.addEventListener("scroll", function () {
+      const navbar = document.querySelector(".navbar");
+      navbar.classList.toggle("navbar-scrolled", window.scrollY > 50);
+    });
+
+    // Review auto-slide
+    let currentReview = 0;
+    const reviews = document.querySelectorAll(".review-item");
+    const dots = document.querySelectorAll(".dot");
+
+    function showReview(index) {
+      reviews.forEach((item, i) => {
+        item.classList.toggle("active", i === index);
+        dots[i].classList.toggle("active", i === index);
+      });
+    }
+
+    function nextReview() {
+      currentReview = (currentReview + 1) % reviews.length;
+      showReview(currentReview);
+    }
+
+    setInterval(nextReview, 4000);
+
+  </script>
+  <script>
+  const menuIcon = document.getElementById('menuIcon');
+  const navLinks = document.getElementById('navLinks');
+
+  menuIcon.onclick = function() {
+    navLinks.classList.toggle('active');
+  }
+</script>
+
+</body>
+</html>
